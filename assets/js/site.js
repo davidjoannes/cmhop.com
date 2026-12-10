@@ -30,6 +30,14 @@
     if (menu.classList.contains('open') && !menu.contains(e.target)) closeMenu();
   });
 
+  // Logo goes home: smooth-scroll to top on this page, clear any #section
+  document.querySelector('.brand').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    closeMenu();
+  });
+
   // Solid nav after scrolling
   var nav = document.querySelector('.nav');
   function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
