@@ -226,3 +226,7 @@ html[lang="th"] .feed-label{letter-spacing:0;text-transform:none;font-size:15px}
 .ig-grid blockquote.instagram-media:not(iframe){padding:20px;color:var(--ink);min-height:200px;display:flex;align-items:center;justify-content:center}
 @media (max-width:1000px){.feeds{grid-template-columns:1fr}.fb-frame{height:640px;max-width:none}.ig-grid{max-height:none}}
 @media (max-width:600px){.ig-grid{grid-template-columns:1fr}.fb-frame{height:560px}}
+.loc{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(11,18,32,.55);border:1px solid rgba(232,176,74,.45);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;backdrop-filter:blur(6px)}
+.loc svg{width:18px;height:18px;fill:var(--gold);flex:none}
+.loc:hover{border-color:var(--gold)}
+.hero .cta{margin-top:22px}
