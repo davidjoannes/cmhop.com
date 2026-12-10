@@ -199,7 +199,9 @@
 <!-- GALLERY -->
 <section class="gallery" id="photos" aria-label="Photos">
   <div class="wrap">
-    <div class="mosaic reveal">
+    <div class="carousel reveal">
+    <button class="car-nav car-prev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="mosaic" id="mosaic" tabindex="0" aria-label="Photo gallery, scroll sideways">
       <button class="tile" type="button" data-i="0" aria-label="Open photo 1"><img src="/assets/photos/g02.jpg" alt="CMHOP worship and prayer photo 1" loading="lazy"></button>
       <button class="tile" type="button" data-i="1" aria-label="Open photo 2"><img src="/assets/photos/g03.jpg" alt="CMHOP worship and prayer photo 2" loading="lazy"></button>
       <button class="tile" type="button" data-i="2" aria-label="Open photo 3"><img src="/assets/photos/g04.jpg" alt="CMHOP worship and prayer photo 3" loading="lazy"></button>
@@ -211,6 +213,8 @@
       <button class="tile" type="button" data-i="8" aria-label="Open photo 9"><img src="/assets/photos/g10.jpg" alt="CMHOP worship and prayer photo 9" loading="lazy"></button>
       <button class="tile" type="button" data-i="9" aria-label="Open photo 10"><img src="/assets/photos/g11.jpg" alt="CMHOP worship and prayer photo 10" loading="lazy"></button>
       <button class="tile" type="button" data-i="10" aria-label="Open photo 11"><img src="/assets/photos/g12.jpg" alt="CMHOP worship and prayer photo 11" loading="lazy"></button>
+    </div>
+    <button class="car-nav car-next" type="button" aria-label="More photos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>

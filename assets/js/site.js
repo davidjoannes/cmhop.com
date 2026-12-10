@@ -72,6 +72,25 @@
     });
   } else { hls.forEach(function (el) { el.classList.add('on'); }); }
 
+  // Horizontal photo carousel: arrows scroll one view at a time
+  var mos = document.getElementById('mosaic');
+  if (mos) {
+    var prevB = document.querySelector('.car-prev'), nextB = document.querySelector('.car-next');
+    function upd() {
+      prevB.disabled = mos.scrollLeft < 8;
+      nextB.disabled = mos.scrollLeft + mos.clientWidth >= mos.scrollWidth - 8;
+    }
+    prevB.addEventListener('click', function () { mos.scrollBy({ left: -mos.clientWidth * 0.85, behavior: 'smooth' }); });
+    nextB.addEventListener('click', function () { mos.scrollBy({ left: mos.clientWidth * 0.85, behavior: 'smooth' }); });
+    mos.addEventListener('scroll', upd, { passive: true });
+    mos.addEventListener('keydown', function (e) {
+      if (e.target !== mos) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); nextB.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevB.click(); }
+    });
+    window.addEventListener('resize', upd); upd();
+  }
+
   // Mosaic lightbox: open, prev/next, keyboard arrows, swipe
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
   var lb = document.getElementById('lb');
