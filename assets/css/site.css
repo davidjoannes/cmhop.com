@@ -189,3 +189,4 @@ html[lang="th"] .card .sub{letter-spacing:0;text-transform:none;font-size:15px}
   .about,.wrg,.vision,.do,.connect{padding:80px 0}
   .card>div{padding:24px 22px 26px}
 }
+html[lang="th"] em,html[lang="th"] blockquote,html[lang="th"] .come,html[lang="th"] .flow li.cry{font-style:normal}
