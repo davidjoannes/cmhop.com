@@ -46,6 +46,24 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Highlights sweep in when visible (and again after a language switch)
+  var hls = document.querySelectorAll('mark.hl');
+  if ('IntersectionObserver' in window) {
+    var hio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.target.offsetParent !== null) {
+          var el = en.target;
+          setTimeout(function () { el.classList.add('on'); }, 350);
+          hio.unobserve(el);
+        }
+      });
+    }, { threshold: 0.6 });
+    hls.forEach(function (el) { hio.observe(el); });
+    document.getElementById('langToggle').addEventListener('click', function () {
+      hls.forEach(function (el) { el.classList.remove('on'); hio.observe(el); });
+    });
+  } else { hls.forEach(function (el) { el.classList.add('on'); }); }
+
   // Seamless gallery loop: duplicate the strip
   var strip = document.getElementById('strip');
   if (strip) strip.innerHTML += strip.innerHTML;
