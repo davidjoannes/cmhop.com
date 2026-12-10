@@ -199,3 +199,14 @@ mark.hl.on{background-size:100% 42%}
 .split-text p mark.hl.on,.card p mark.hl.on{background-size:100% 30%}
 html[lang="th"] mark.hl{background-position:0 95%}
 @media (prefers-reduced-motion:reduce){mark.hl{transition:none;background-size:100% 42%}}
+/* FAQ */
+.faq{padding:100px 0;background:var(--cream)}
+.faq .head{margin-bottom:30px}
+.qs details{border:0;border-bottom:1px solid #e3dac6;padding:0;margin:0}
+.qs details:first-child{border-top:1px solid #e3dac6}
+.qs summary{color:var(--ink);font-size:18px;font-weight:600;padding:20px 40px 20px 0;position:relative}
+.qs summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:28px;color:var(--flame);transition:transform .3s}
+.qs details[open] summary::after{content:"+";transform:translateY(-50%) rotate(45deg)}
+.qs details p{margin:0 0 20px;color:#3a4254}
+.pillar .refs{margin-top:14px}
+.connect{background:#fff}
