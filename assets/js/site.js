@@ -72,9 +72,40 @@
     });
   } else { hls.forEach(function (el) { el.classList.add('on'); }); }
 
-  // Seamless gallery loop: duplicate the strip
-  var strip = document.getElementById('strip');
-  if (strip) strip.innerHTML += strip.innerHTML;
+  // Mosaic lightbox: open, prev/next, keyboard arrows, swipe
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var lb = document.getElementById('lb');
+  if (lb && tiles.length) {
+    var lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+    var cur = 0, lastFocus = null;
+    function show(i) {
+      cur = (i + tiles.length) % tiles.length;
+      var src = tiles[cur].querySelector('img');
+      lbImg.src = src.getAttribute('src'); lbImg.alt = src.alt;
+      lbCount.textContent = (cur + 1) + ' / ' + tiles.length;
+    }
+    function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); }
+    function close() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+    tiles.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
+    lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'Escape') close();
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
 
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

@@ -197,9 +197,27 @@
 </section>
 
 <!-- GALLERY -->
-<section class="gallery" aria-label="Photos">
-  <div class="strip" id="strip">
-    <img src="/assets/photos/g02.jpg" alt="" loading="lazy"><img src="/assets/photos/g03.jpg" alt="" loading="lazy"><img src="/assets/photos/g04.jpg" alt="" loading="lazy"><img src="/assets/photos/g05.jpg" alt="" loading="lazy"><img src="/assets/photos/g06.jpg" alt="" loading="lazy"><img src="/assets/photos/g07.jpg" alt="" loading="lazy"><img src="/assets/photos/g08.jpg" alt="" loading="lazy"><img src="/assets/photos/g09.jpg" alt="" loading="lazy"><img src="/assets/photos/g10.jpg" alt="" loading="lazy"><img src="/assets/photos/g11.jpg" alt="" loading="lazy"><img src="/assets/photos/g12.jpg" alt="" loading="lazy">
+<section class="gallery" id="photos" aria-label="Photos">
+  <div class="wrap">
+    <div class="mosaic reveal">
+      <button class="tile" type="button" data-i="0" aria-label="Open photo 1"><img src="/assets/photos/g02.jpg" alt="CMHOP worship and prayer photo 1" loading="lazy"></button>
+      <button class="tile" type="button" data-i="1" aria-label="Open photo 2"><img src="/assets/photos/g03.jpg" alt="CMHOP worship and prayer photo 2" loading="lazy"></button>
+      <button class="tile" type="button" data-i="2" aria-label="Open photo 3"><img src="/assets/photos/g04.jpg" alt="CMHOP worship and prayer photo 3" loading="lazy"></button>
+      <button class="tile" type="button" data-i="3" aria-label="Open photo 4"><img src="/assets/photos/g05.jpg" alt="CMHOP worship and prayer photo 4" loading="lazy"></button>
+      <button class="tile" type="button" data-i="4" aria-label="Open photo 5"><img src="/assets/photos/g06.jpg" alt="CMHOP worship and prayer photo 5" loading="lazy"></button>
+      <button class="tile" type="button" data-i="5" aria-label="Open photo 6"><img src="/assets/photos/g07.jpg" alt="CMHOP worship and prayer photo 6" loading="lazy"></button>
+      <button class="tile" type="button" data-i="6" aria-label="Open photo 7"><img src="/assets/photos/g08.jpg" alt="CMHOP worship and prayer photo 7" loading="lazy"></button>
+      <button class="tile" type="button" data-i="7" aria-label="Open photo 8"><img src="/assets/photos/g09.jpg" alt="CMHOP worship and prayer photo 8" loading="lazy"></button>
+      <button class="tile" type="button" data-i="8" aria-label="Open photo 9"><img src="/assets/photos/g10.jpg" alt="CMHOP worship and prayer photo 9" loading="lazy"></button>
+      <button class="tile" type="button" data-i="9" aria-label="Open photo 10"><img src="/assets/photos/g11.jpg" alt="CMHOP worship and prayer photo 10" loading="lazy"></button>
+      <button class="tile" type="button" data-i="10" aria-label="Open photo 11"><img src="/assets/photos/g12.jpg" alt="CMHOP worship and prayer photo 11" loading="lazy"></button>
+    </div>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCount"></figcaption></figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
