@@ -264,3 +264,7 @@ html[lang="th"] .feed-label{letter-spacing:0;text-transform:none;font-size:15px}
   .hero .btn{padding:12px 22px}
   .scroll-cue{display:none}
 }
+.foot-loc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:14.5px;margin-bottom:10px}
+.foot-loc svg{width:16px;height:16px;fill:var(--gold);flex:none}
+.foot-loc a{color:var(--gold-2);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(243,200,111,.4)}
+.foot-loc a:hover{border-bottom-color:var(--gold-2)}
